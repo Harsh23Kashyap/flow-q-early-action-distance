@@ -1,0 +1,8 @@
+{
+ "step": 2000,
+ "success": 0.0,
+ "episodes": 50,
+ "val_action_mse": 0.2082569625854492,
+ "fql_distill_mse": 0.026164637184143066,
+ "total_seconds": 336.87
+}

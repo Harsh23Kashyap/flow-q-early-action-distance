@@ -1,0 +1,32 @@
+{
+ "threshold": 0.9036,
+ "source": "results/dev/smoke-fql-s0-10 (10 steps, seed 0)",
+ "rows": [
+  {
+   "seed": 1,
+   "fql_distill_mse": 0.014853073787689209,
+   "below_threshold": true
+  },
+  {
+   "seed": 2,
+   "fql_distill_mse": 0.016279560852050783,
+   "below_threshold": true
+  },
+  {
+   "seed": 3,
+   "fql_distill_mse": 0.014376251697540284,
+   "below_threshold": true
+  },
+  {
+   "seed": 4,
+   "fql_distill_mse": 0.018634599113464354,
+   "below_threshold": true
+  },
+  {
+   "seed": 5,
+   "fql_distill_mse": 0.026164637184143066,
+   "below_threshold": true
+  }
+ ],
+ "passed": true
+}

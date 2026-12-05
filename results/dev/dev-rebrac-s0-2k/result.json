@@ -1,0 +1,7 @@
+{
+ "step": 2000,
+ "success": 0.0,
+ "episodes": 10,
+ "val_action_mse": 0.13741659088134767,
+ "total_seconds": 158.66
+}

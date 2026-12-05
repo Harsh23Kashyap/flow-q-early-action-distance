@@ -1,0 +1,43 @@
+{
+ "agent": "fql",
+ "env": "puzzle-3x3-play-singletask-task4-v0",
+ "seed": 0,
+ "steps": 2000,
+ "eval_episodes": 10,
+ "phase": "dev",
+ "repo_commit": "e8cd16eb490332924dfa2492097219f181765933",
+ "config": {
+  "action_dim": 5,
+  "actor_hidden_dims": [
+   512,
+   512,
+   512,
+   512
+  ],
+  "actor_layer_norm": false,
+  "agent_name": "fql",
+  "alpha": 1000.0,
+  "batch_size": 256,
+  "discount": 0.99,
+  "encoder": null,
+  "flow_steps": 10,
+  "layer_norm": true,
+  "lr": 0.0003,
+  "normalize_q_loss": false,
+  "ob_dims": [
+   55
+  ],
+  "q_agg": "mean",
+  "tau": 0.005,
+  "value_hidden_dims": [
+   512,
+   512,
+   512,
+   512
+  ]
+ },
+ "jax": "0.4.30",
+ "devices": [
+  "TFRT_CPU_0"
+ ]
+}

@@ -1,0 +1,18 @@
+[project]
+name = "fql-cpu-check"
+version = "0.1.0"
+requires-python = "==3.11.*"
+dependencies = [
+  "ogbench==1.1.0",
+  "jax==0.4.30",
+  "jaxlib==0.4.30",
+  "flax==0.8.5",
+  "distrax==0.1.5",
+  "ml_collections==0.1.1",
+  "gymnasium==0.29.1",
+  "numpy==1.26.4",
+  "scipy==1.13.1",
+  "tqdm==4.67.1",
+  "absl-py==2.1.0",
+  "pytest==8.3.4",
+]

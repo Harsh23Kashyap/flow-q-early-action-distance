@@ -1,0 +1,42 @@
+{
+ "agent": "rebrac",
+ "env": "puzzle-3x3-play-singletask-task4-v0",
+ "seed": 1,
+ "steps": 2000,
+ "eval_episodes": 50,
+ "phase": "eval",
+ "repo_commit": "e8cd16eb490332924dfa2492097219f181765933",
+ "config": {
+  "actor_fc_scale": 0.01,
+  "actor_freq": 2,
+  "actor_hidden_dims": [
+   512,
+   512,
+   512,
+   512
+  ],
+  "actor_layer_norm": false,
+  "actor_noise": 0.2,
+  "actor_noise_clip": 0.5,
+  "agent_name": "rebrac",
+  "alpha_actor": 0.3,
+  "alpha_critic": 0.01,
+  "batch_size": 256,
+  "discount": 0.99,
+  "encoder": null,
+  "layer_norm": true,
+  "lr": 0.0003,
+  "tanh_squash": true,
+  "tau": 0.005,
+  "value_hidden_dims": [
+   512,
+   512,
+   512,
+   512
+  ]
+ },
+ "jax": "0.4.30",
+ "devices": [
+  "TFRT_CPU_0"
+ ]
+}

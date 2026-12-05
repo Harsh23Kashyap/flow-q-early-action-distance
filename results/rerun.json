@@ -1,0 +1,49 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/uv.lock), no new build; PYTHONDONTWRITEBYTECODE=1, python -B, JAX_ENABLE_COMPILATION_CACHE=false; new directory results/rerun/",
+ "scope": "pair seed 1 (FQL method and ReBRAC control) of the 5 sealed pairs, as PROTOCOL.md Rerun tolerance specifies one pair; seeds 2 to 5 not rerun (time box)",
+ "commands": [
+  "cd toolkit && PYTHONDONTWRITEBYTECODE=1 JAX_ENABLE_COMPILATION_CACHE=false python3 -B -m prt heavy -- env PYTHONDONTWRITEBYTECODE=1 JAX_ENABLE_COMPILATION_CACHE=false <venv>/bin/python -B src/run_offline.py --agent fql --seed 1 --steps 2000 --eval-episodes 50 --phase eval --out results/rerun/fql-s1-2000",
+  "cd toolkit && PYTHONDONTWRITEBYTECODE=1 JAX_ENABLE_COMPILATION_CACHE=false python3 -B -m prt heavy -- env PYTHONDONTWRITEBYTECODE=1 JAX_ENABLE_COMPILATION_CACHE=false <venv>/bin/python -B src/run_offline.py --agent rebrac --seed 1 --steps 2000 --eval-episodes 50 --phase eval --out results/rerun/rebrac-s1-2000"
+ ],
+ "compared": [
+  "fql-s1.val_action_mse",
+  "rebrac-s1.val_action_mse",
+  "fql-s1.success",
+  "rebrac-s1.success",
+  "episodes",
+  "step",
+  "meta agent/seed/phase",
+  "fql-s1.fql_distill_mse below 0.9036",
+  "pair seed 1 decision label"
+ ],
+ "excluded_fields": [
+  "total_seconds",
+  "progress.jsonl timings"
+ ],
+ "tolerances": {
+  "val_action_mse": "relative difference at most 0.05 of original",
+  "decision label": "exact",
+  "success, episodes, step": "exact"
+ },
+ "values": {
+  "original": {
+   "L": -0.4024077847301965,
+   "fql_mse": 0.20388922271728516,
+   "rebrac_mse": 0.13634235458374022,
+   "fql_distill_mse": 0.014853073787689209
+  },
+  "rerun": {
+   "L": -0.4024077847301965,
+   "fql_mse": 0.20388922271728516,
+   "rebrac_mse": 0.13634235458374022,
+   "fql_distill_mse": 0.014853073787689209
+  },
+  "relative_mse_difference": {
+   "fql": 0.0,
+   "rebrac": 0.0
+  }
+ },
+ "matched": true,
+ "differences": []
+}

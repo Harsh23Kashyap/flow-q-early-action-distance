@@ -1,0 +1,5 @@
+# Structural numbers: citation year, arXiv id
+2025
+2502.02538
+# License version in a source line
+4.0

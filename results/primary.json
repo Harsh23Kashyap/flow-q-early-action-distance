@@ -1,0 +1,53 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "rows": [
+  {
+   "seed": 1,
+   "fql_mse": 0.20388922271728516,
+   "rebrac_mse": 0.13634235458374022,
+   "log_ratio": -0.4024077847301965,
+   "fql_success": 0.0,
+   "rebrac_success": 0.0
+  },
+  {
+   "seed": 2,
+   "fql_mse": 0.20483980407714844,
+   "rebrac_mse": 0.1419956802368164,
+   "log_ratio": -0.36643159385510693,
+   "fql_success": 0.0,
+   "rebrac_success": 0.0
+  },
+  {
+   "seed": 3,
+   "fql_mse": 0.20897144165039064,
+   "rebrac_mse": 0.1414180419921875,
+   "log_ratio": -0.3904772590657815,
+   "fql_success": 0.0,
+   "rebrac_success": 0.0
+  },
+  {
+   "seed": 4,
+   "fql_mse": 0.19466533813476564,
+   "rebrac_mse": 0.13607493286132813,
+   "log_ratio": -0.3580761585611231,
+   "fql_success": 0.0,
+   "rebrac_success": 0.0
+  },
+  {
+   "seed": 5,
+   "fql_mse": 0.2082569625854492,
+   "rebrac_mse": 0.1481986572265625,
+   "log_ratio": -0.34021906200029645,
+   "fql_success": 0.0,
+   "rebrac_success": 0.0
+  }
+ ],
+ "mean_log_ratio": -0.3715223716425009,
+ "decision": "ReBRAC closer to data"
+}

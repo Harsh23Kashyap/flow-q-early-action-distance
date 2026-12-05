@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>How close do FQL and ReBRAC stay to the data after 2,000 steps</title>
+  <meta name="description" content="An independent short-run measurement of Flow Q-Learning against ReBRAC on one OGBench puzzle task, with the paper's own full-scale result beside it.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="mark"><span class="grid-mark" aria-hidden="true"></span>Flow Q-Learning, measured early</p>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="q">
+      <div class="hero-text">
+        <h1 id="q">After 2,000 training steps, which actor stays closer to the dataset actions: FQL or ReBRAC?</h1>
+        <p class="lede">The Flow Q-Learning paper shows FQL beating ReBRAC on task success after 1,000,000 steps. This study asked a smaller question on one of the paper's tasks, OGBench puzzle-3x3 task 4: early in training, how far does each actor's chosen action sit from the action in the data?</p>
+        <p class="finding">ReBRAC's actor was closer in <strong>5 of 5</strong> seed pairs. FQL's action MSE was 1.41 to 1.50 times ReBRAC's in each pair.</p>
+        <p class="control">ReBRAC is the control. Both agents used the paper's own settings for this task, and both scored 0 of 50 evaluation episodes in each of the 10 runs, so this says nothing about which one solves the puzzle.</p>
+        <p><a class="action" href="#inspector">Inspect a seed pair</a></p>
+      </div>
+      <aside class="saved" aria-labelledby="saved-h">
+        <h2 id="saved-h">Saved example: seed pair 1 at 2,000 steps</h2>
+        <dl class="pair-list mono">
+          <dt>FQL action MSE</dt><dd>0.204</dd>
+          <dt>ReBRAC action MSE</dt><dd>0.136</dd>
+          <dt>FQL over ReBRAC</dt><dd>1.50 times</dd>
+          <dt>L, registered cut -0.223</dt><dd>-0.402</dd>
+        </dl>
+        <p class="note">A clean rerun of this pair matched bitwise: relative difference 0.0, L -0.4024 both times.</p>
+      </aside>
+    </section>
+
+    <section class="half" aria-labelledby="paper-h">
+      <p class="half-label">The paper</p>
+      <h2 id="paper-h">What Flow Q-Learning set out to do, at 1,000,000 steps</h2>
+      <div class="stack-grid">
+        <div>
+          <h3>The aim</h3>
+          <p>Offline RL learns a policy from a fixed dataset with no new interaction. Flow policies can model the many-peaked action data well, but training them to maximize value means backpropagating through every step of the flow, which is slow and unstable. FQL avoids that.</p>
+        </div>
+        <div>
+          <h3>The method in plain terms</h3>
+          <p>FQL trains three networks. A critic scores actions. A flow policy is trained only to imitate the dataset actions. A one-step policy maps noise straight to an action: it is pushed toward high critic scores while a distillation term keeps it near what the flow policy would output for the same noise. The flow is never backpropagated through.</p>
+        </div>
+        <div>
+          <h3>What it reported on this task</h3>
+          <p>On puzzle-3x3 task 4, the paper reports task success of FQL 16 ±5 against ReBRAC 2 ±1 at 1,000,000 steps. ReBRAC is a strong Gaussian-policy baseline that penalizes the squared distance between its action and the dataset action.</p>
+        </div>
+      </div>
+      <h3>What we reproduced and how close we came</h3>
+      <p>We ran the authors' released code path, the same dataset and the paper's task settings, but only 2,000 of the 1,000,000 steps, on one task with 5 seeds. A paper-scale FQL seed would take about 44 hours on this CPU at about 6.3 steps per second. At 2,000 steps both agents scored 0 of 50 episodes in all 10 runs, so the paper's success ordering is not reproduced here and is not tested either way.</p>
+    </section>
+
+    <section class="half" aria-labelledby="ours-h">
+      <p class="half-label">Our study</p>
+      <h2 id="ours-h">What we measured at 2,000 steps on puzzle-3x3 task 4</h2>
+      <p>The endpoint, fixed before any evaluation seed ran, is L = ln(ReBRAC MSE / FQL MSE), where MSE is the mean squared distance between each actor's action and the dataset action on held-out validation rows. A pair counts for ReBRAC when L is below -0.223.</p>
+      <div class="stack-grid">
+        <div>
+          <h3>Result at 2,000 steps</h3>
+          <p>L was -0.402, -0.366, -0.390, -0.358 and -0.340 for seeds 1 to 5, all below -0.223, with 0 discordant pairs. Mean L was -0.372. The chance of an all-same-sign result with 5 pairs under a fair-coin null is 2 in 32 (6.25 percent).</p>
+        </div>
+        <div>
+          <h3>Control at 2,000 steps</h3>
+          <p>FQL's validation action MSE was 0.195 to 0.209 across 5 runs. The ReBRAC control was 0.136 to 0.148 across 5 runs.</p>
+        </div>
+        <div>
+          <h3>Mechanism check at 2,000 steps</h3>
+          <p>FQL's distillation term was 0.0144 to 0.0262 in 5 of 5 runs, all below the registered 0.9036. So the one-step actor was already close to the flow policy's output when the distance to the data was measured.</p>
+        </div>
+      </div>
+      <p class="why">Why a difference in setup matters here: the distillation and penalty weights are the paper's values tuned for 1,000,000 steps, and the two agents' regularizers are on different scales. A larger early distance for FQL may not last to the end of training.</p>
+    </section>
+
+    <section id="inspector" class="half" aria-labelledby="app-h" tabindex="-1">
+      <p class="half-label">Application</p>
+      <h2 id="app-h">Pair inspector: one seed pair at 2,000 steps</h2>
+      <p>Pick a seed pair, read its evidence, compare it with another pair and export a record. The bundled checker, tools/check_export.py, accepts the export only if every value matches the saved results.</p>
+      <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" hidden>
+        <p>The saved results could not be loaded. Check the connection and try again; nothing on this page is computed without them.</p>
+        <button id="retry" type="button">Retry</button>
+      </div>
+      <div id="app" hidden></div>
+    </section>
+
+    <section class="half details" aria-labelledby="more-h">
+      <h2 id="more-h">Methods, limits and evidence</h2>
+      <details>
+        <summary>Methods at 2,000 steps</summary>
+        <p>One task (puzzle-3x3-play-singletask-task4-v0), 5 seeds, FQL against ReBRAC, 2,000 offline gradient steps each, 50 evaluation episodes per run. The protocol, run code, analysis code and lock file were sealed before the first evaluation seed. Each of the 10 runs exited 0 with no retries.</p>
+      </details>
+      <details>
+        <summary>Limits next to the result</summary>
+        <ul>
+          <li>2,000 of the paper's 1,000,000 steps, one task, 5 seeds: this is about early training only.</li>
+          <li>Distance to the dataset action is not task success. A policy closer to the data can still be worse at the puzzle, and the paper's case for FQL is about final success.</li>
+          <li>The weights for each agent are the paper's, tuned for 1,000,000 steps.</li>
+          <li>The validator recomputed L from the saved MSE values but not the MSE itself, since no checkpoints were saved.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Evidence and checks</summary>
+        <p>A separately written validator recomputed the same decision and mean L (-0.3715): 58 of 58 checks passed and 10 of 10 planted corruptions were rejected. A clean rerun of pair seed 1 matched bitwise. Not rerun: pairs 2 to 5.</p>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Seohong Park, Qiyang Li, Sergey Levine. Flow Q-Learning. ICML 2025. <a href="https://arxiv.org/abs/2502.02538">arXiv 2502.02538</a>.</li>
+          <li>FQL code, <a href="https://github.com/seohongpark/fql">github.com/seohongpark/fql</a>, MIT license.</li>
+          <li>OGBench environments and datasets, <a href="https://github.com/seohongpark/ogbench">github.com/seohongpark/ogbench</a>, MIT license.</li>
+          <li>Design audit used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Flow Q-Learning (Park, Li and Levine); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

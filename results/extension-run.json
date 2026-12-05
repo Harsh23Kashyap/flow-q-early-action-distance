@@ -1,0 +1,23 @@
+{
+ "ran": true,
+ "command": "python3 scripts/run_eval_cohort.py (from the package directory; each of the 10 runs is: cd toolkit && python3 -m prt heavy -- cache/fql/venv-study103/bin/python src/run_offline.py --agent {fql,rebrac} --seed {1..5} --steps 2000 --eval-episodes 50 --phase eval --out results/eval/{agent}-s{seed}-2000); then cache/fql/venv-study103/bin/python scripts/analyze.py",
+ "started": "2026-12-02T00:14:28+0530",
+ "finished": "2026-12-02T00:46:00+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/eval/fql-s1-2000/result.json",
+  "results/eval/rebrac-s1-2000/result.json",
+  "results/eval/fql-s2-2000/result.json",
+  "results/eval/rebrac-s2-2000/result.json",
+  "results/eval/fql-s3-2000/result.json",
+  "results/eval/rebrac-s3-2000/result.json",
+  "results/eval/fql-s4-2000/result.json",
+  "results/eval/rebrac-s4-2000/result.json",
+  "results/eval/fql-s5-2000/result.json",
+  "results/eval/rebrac-s5-2000/result.json",
+  "results/primary.json",
+  "results/mechanism-check.json",
+  "results/eval/cohort-progress.jsonl"
+ ],
+ "receipts": 10
+}

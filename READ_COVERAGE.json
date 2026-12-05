@@ -1,0 +1,12 @@
+{"paper": {"title": "Flow Q-Learning", "version": "arXiv 2502.02538v2", "url": "https://arxiv.org/abs/2502.02538v2", "pdf_sha256": "858cffdbd3e40e0da548cff85dd1f3313f32aaaffcdda7c74443f6124d7faabb"},
+ "depth": "express",
+ "sections_read": ["Abstract", "1 Introduction", "2 Preliminaries", "3 Flow Q-Learning", "4.1 How Have Previous Works Trained Diffusion and Flow Policies with RL (partial, rejection sampling and contextualizing FQL)", "5.1 Experimental Setup", "5.2 Results and Q&As", "6 Closing Remarks", "A Limitations", "B Implementation Details (opening)", "Table 3 rows for cube-double and puzzle-3x3", "E.1 Environments, Tasks, and Datasets (opening)", "Table 5", "Table 6"],
+ "pages_total": 24, "pages_read": 11, "pages_skimmed": 13,
+ "pages_read_list": [1, 2, 3, 4, 7, 8, 9, 14, 17, 22, 23],
+ "pages_skimmed_list": [5, 6, 10, 11, 12, 13, 15, 16, 18, 19, 20, 21, 24],
+ "figures_total": 12,
+ "figures_inspected": ["Figure 1 (caption, text extraction)", "Figure 3 (caption, text extraction)", "Algorithm 1 (text extraction)", "Table 1", "Table 2", "Figure 5 (bar labels 16, 29, 30, 44 from text extraction; not viewed as an image)", "Figure 9 (caption and text only; GPU timing, out of scope)", "Table 3 (cube-double and puzzle-3x3 rows)", "Table 5", "Table 6 (header and cube-double, puzzle-3x3 rows)"],
+ "code": {"repo": "https://github.com/seohongpark/fql", "commit": "e8cd16eb490332924dfa2492097219f181765933", "license": "MIT",
+  "files_read": [{"path": "LICENSE", "lines": 21}, {"path": "requirements.txt", "lines": 14}, {"path": "main.py", "lines": 46}, {"path": "envs/env_utils.py", "lines": 20}, {"path": "agents/fql.py", "lines": 91}]},
+ "excluded": [{"path": "agents/rebrac.py", "reason": "baseline agent; to be read in the baseline stage"}, {"path": "envs/d4rl_utils.py", "reason": "D4RL branch not used"}, {"path": "pixel-based and offline-to-online results", "reason": "outside the reproduced result"}],
+ "open_questions": ["CPU step rate of the FQL agent at batch 256 with 4x512 MLPs", "whether the FQL over ReBRAC gap on one OGBench manipulation task appears at 50,000 to 100,000 steps instead of 1,000,000", "download size of the chosen OGBench dataset", "license of the OGBench datasets themselves"]}

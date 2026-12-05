@@ -1,0 +1,3 @@
+{"step": 1000, "seconds": 79.49}
+{"step": 2000, "seconds": 148.37}
+{"eval": {"step": 2000, "success": 0.0, "episodes": 10, "train_seconds": 148.37, "eval_seconds": 9.93}}

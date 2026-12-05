@@ -1,0 +1,228 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "After 2,000 offline gradient steps on OGBench puzzle-3x3-play-singletask-task4-v0, ReBRAC's actor placed its actions closer to the dataset actions than FQL's one-step actor in 5 of 5 seed pairs.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/primary.json#/decision",
+    "results/primary.json#/rows"
+   ],
+   "display_values": [
+    "2,000",
+    "3x3",
+    "4",
+    "5",
+    "5"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "L = ln(ReBRAC MSE / FQL MSE) was -0.402, -0.366, -0.390, -0.358 and -0.340 for seeds 1 to 5, all below the registered threshold of -0.223; mean L was -0.372.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/primary.json#/rows",
+    "results/primary.json#/mean_log_ratio",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "-0.402",
+    "-0.366",
+    "-0.390",
+    "-0.358",
+    "-0.340",
+    "-0.223",
+    "-0.372",
+    "1",
+    "5"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "FQL validation action MSE was 0.195 to 0.209 across 5 runs; the ReBRAC control was 0.136 to 0.148 across 5 runs.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/primary.json#/rows"
+   ],
+   "display_values": [
+    "0.195",
+    "0.209",
+    "5",
+    "0.136",
+    "0.148",
+    "5"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "FQL's action MSE was 1.41 to 1.50 times ReBRAC's in each pair.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/primary.json#/rows"
+   ],
+   "display_values": [
+    "1.41",
+    "1.50"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "With 5 pairs, an all-same-sign result has a 2 in 32 (6.25 percent) chance under a fair-coin null; the result has 0 discordant pairs.",
+   "label": "registered protocol",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/primary.json#/rows"
+   ],
+   "display_values": [
+    "5",
+    "2",
+    "32",
+    "6.25",
+    "0"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "FQL's distillation term was 0.0144 to 0.0262 in 5 of 5 FQL runs, all below the registered threshold of 0.9036.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/mechanism-check.json#/rows",
+    "results/mechanism-check.json#/threshold"
+   ],
+   "display_values": [
+    "0.0144",
+    "0.0262",
+    "5",
+    "5",
+    "0.9036"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Task success was 0 of 50 evaluation episodes in each of the 10 runs.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/primary.json#/rows",
+    "results/primary-validation.json#/checks"
+   ],
+   "display_values": [
+    "0",
+    "50",
+    "10"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "The paper reports FQL 16 ±5 over ReBRAC 2 ±1 task success on this task at 1,000,000 steps; this study does not test that ordering.",
+   "label": "paper-reported",
+   "evidence": [
+    "SOURCES.md",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "16",
+    "5",
+    "2",
+    "1",
+    "1,000,000"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separately written validator recomputed the same decision and mean L (-0.3715); 58 of 58 checks passed and 10 of 10 planted corruptions were rejected.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/primary-validation.json#/passed",
+    "results/primary-validation.json#/checks",
+    "results/primary-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "-0.3715",
+    "58",
+    "58",
+    "10",
+    "10"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun of pair seed 1 matched bitwise: relative MSE difference 0.0 for both agents and L -0.4024 in both runs.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/values",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "1",
+    "0.0",
+    "-0.4024"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The study covers 2,000 of the paper's 1,000,000 steps on one task with 5 seeds; a paper-scale FQL seed would take about 44 hours at the measured CPU rate of about 6.3 steps per second.",
+   "label": "actual local execution",
+   "evidence": [
+    "FEASIBILITY.md",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "2,000",
+    "1,000,000",
+    "5",
+    "44",
+    "6.3"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Per pair, FQL and ReBRAC validation action MSE were 0.204 and 0.136 (seed 1), 0.205 and 0.142 (seed 2), 0.209 and 0.141 (seed 3), 0.195 and 0.136 (seed 4), 0.208 and 0.148 (seed 5), so FQL's MSE was 1.50, 1.44, 1.48, 1.43 and 1.41 times ReBRAC's.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/primary.json#/rows"
+   ],
+   "display_values": [
+    "0.204",
+    "0.136",
+    "1",
+    "0.205",
+    "0.142",
+    "2",
+    "0.209",
+    "0.141",
+    "3",
+    "0.195",
+    "0.136",
+    "4",
+    "0.208",
+    "0.148",
+    "5",
+    "1.50",
+    "1.44",
+    "1.48",
+    "1.43",
+    "1.41"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "FQL's distillation term per run was 0.0149 (seed 1), 0.0163 (seed 2), 0.0144 (seed 3), 0.0186 (seed 4) and 0.0262 (seed 5).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/mechanism-check.json#/rows"
+   ],
+   "display_values": [
+    "0.0149",
+    "1",
+    "0.0163",
+    "2",
+    "0.0144",
+    "3",
+    "0.0186",
+    "4",
+    "0.0262",
+    "5"
+   ]
+  }
+ ]
+}
