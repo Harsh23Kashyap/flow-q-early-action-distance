@@ -1,4 +1,5 @@
 :root {
+  --focus-ring: var(--text);
   --page: #f6f5f1; --surface: #ffffff; --text: #1b1b22; --text-2: #4a4a55; --muted: #5c5c66;
   --accent: #0f0f89; --on-accent: #ffffff; --line: #76767f; --hair: rgba(27, 27, 34, 0.1); --step: #efeee8;
   --display: Didot, "Bodoni 72", Georgia, serif;
