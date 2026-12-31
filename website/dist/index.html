@@ -45,7 +45,7 @@
           <p>Offline RL learns a policy from a fixed dataset with no new interaction. Flow policies can model the many-peaked action data well, but training them to maximize value means backpropagating through every step of the flow, which is slow and unstable. FQL avoids that.</p>
         </div>
         <div>
-          <h3>The method in plain terms</h3>
+          <h3>How Flow Q-Learning proposes actions</h3>
           <p>FQL trains three networks. A critic scores actions. A flow policy is trained only to imitate the dataset actions. A one-step policy maps noise straight to an action: it is pushed toward high critic scores while a distillation term keeps it near what the flow policy would output for the same noise. The flow is never backpropagated through.</p>
         </div>
         <div>
@@ -53,7 +53,7 @@
           <p>On puzzle-3x3 task 4, the paper reports task success of FQL 16 ±5 against ReBRAC 2 ±1 at 1,000,000 steps. ReBRAC is a strong Gaussian-policy baseline that penalizes the squared distance between its action and the dataset action.</p>
         </div>
       </div>
-      <h3>What we reproduced and how close we came</h3>
+      <h3>What the short rerun reproduced</h3>
       <p>We ran the authors' released code path, the same dataset and the paper's task settings, but only 2,000 of the 1,000,000 steps, on one task with 5 seeds. A paper-scale FQL seed would take about 44 hours on this CPU at about 6.3 steps per second. At 2,000 steps both agents scored 0 of 50 episodes in all 10 runs, so the paper's success ordering is not reproduced here and is not tested either way.</p>
     </section>
 
