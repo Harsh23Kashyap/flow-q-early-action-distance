@@ -1,5 +1,7 @@
 # Early action distance in Flow Q-Learning: a 2,000-step CPU check
 
+[Open the interactive study](https://harsh23kashyap.github.io/flow-q-early-action-distance/)
+
 An independent study of Flow Q-Learning (Seohong Park, Qiyang Li, Sergey Levine, ICML 2025, https://arxiv.org/abs/2502.02538). It trains FQL and its baseline ReBRAC offline on one OGBench task for 2,000 steps on a CPU and measures which actor stays closer to the dataset actions.
 
 ## Question
